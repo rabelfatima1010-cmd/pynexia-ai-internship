@@ -1,0 +1,8 @@
+# Downloaded automatically on first run (37 MB, too big to keep in git)
+models/
+
+# Personal face photos stay on this computer
+known_faces/*/
+
+# Webcam snapshots
+snapshot_*.jpg
