@@ -1,0 +1,35 @@
+WATER JUG PROBLEM - State Space Search
+Capacity of Jug A [default 4]: Capacity of Jug B [default 3]: Target amount [default 2]: 
+Jug A = 4L, Jug B = 3L, Target = 2L
+
+============================================================
+ BFS (Breadth-First Search) - shortest path
+============================================================
+ Step    Jug A  Jug B   Action
+ --------------------------------------------------------
+ 0         0/4    0/3   Start (both jugs empty)
+ 1         0/4    3/3   Fill Jug B (3L)
+ 2         3/4    0/3   Pour 3L from B into A
+ 3         3/4    3/3   Fill Jug B (3L)
+ 4         4/4    2/3   Pour 1L from B into A
+ --------------------------------------------------------
+ Moves to goal:   4
+ States explored: 10
+ State sequence:  (0, 0) -> (0, 3) -> (3, 0) -> (3, 3) -> (4, 2)
+
+============================================================
+ DFS (Depth-First Search)
+============================================================
+ Step    Jug A  Jug B   Action
+ --------------------------------------------------------
+ 0         0/4    0/3   Start (both jugs empty)
+ 1         4/4    0/3   Fill Jug A (4L)
+ 2         1/4    3/3   Pour 3L from A into B
+ 3         1/4    0/3   Empty Jug B
+ 4         0/4    1/3   Pour 1L from A into B
+ 5         4/4    1/3   Fill Jug A (4L)
+ 6         2/4    3/3   Pour 2L from A into B
+ --------------------------------------------------------
+ Moves to goal:   6
+ States explored: 8
+ State sequence:  (0, 0) -> (4, 0) -> (1, 3) -> (1, 0) -> (0, 1) -> (4, 1) -> (2, 3)

@@ -1,0 +1,6 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# ZIP made for email submission (the same files are already in the repo)
+*.zip

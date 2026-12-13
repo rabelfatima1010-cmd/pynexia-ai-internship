@@ -1,0 +1,50 @@
+============================================================
+ PyBot - Simple Rule-Based Chatbot
+ Type 'help' to see what I can do, or 'bye' to exit.
+============================================================
+PyBot: Hi! I'm PyBot. What's your name?
+You: Rabel
+PyBot: Nice to meet you, Rabel! Type 'help' if you need ideas.
+You: Hello!
+PyBot: Hey Rabel! Nice to see you.
+You: How are you?
+PyBot: I'm doing great, thanks for asking! How about you?
+You: I'm good
+PyBot: Awesome! What can I do for you?
+You: What's your name?
+PyBot: I'm PyBot, a simple rule-based chatbot written in Python.
+You: What is my name?
+PyBot: Your name is Rabel. I haven't forgotten!
+You: Tell me a joke
+PyBot: There are 10 kinds of people: those who understand binary and those who don't.
+You: another one
+PyBot: Why was the AI so calm? It had a lot of deep learning to fall back on.
+You: What is 12 * 7?
+PyBot: 12 * 7 = 84
+You: 15 divided by 0
+PyBot: I can't divide by zero!
+You: What time is it?
+PyBot: It's 04:55 PM right now.
+You: What day is it?
+PyBot: Today is Sunday, 13 December 2026.
+You: blah blah
+PyBot: Hmm, I'm not sure what you mean. Try asking in a different way.
+You: asdf qwerty
+PyBot: Hmm, I'm not sure what you mean. Try asking in a different way. Type 'help' to see what I can do.
+You: I'm stressed
+PyBot: Sorry to hear that, Rabel. Want a joke to cheer you up? Just say 'joke'.
+You: What is AI?
+PyBot: Artificial Intelligence is the field of building machines that can reason, learn and solve problems, like searching a state space or playing games.
+You: Thanks!
+PyBot: Anytime!
+You: help
+PyBot: Here's what I can do:
+  - Chat: say hi, ask how I am, tell me how you feel
+  - Remember you: 'My name is Ali', then 'What is my name?'
+  - Time and date: 'What time is it?', 'What day is it?'
+  - Math: 'What is 12 * 7?' or '15 plus 4'
+  - Fun: 'Tell me a joke', 'Tell me a fact', 'Another one'
+  - Questions: 'What is AI?', 'Who made you?'
+  - Quit: 'bye' or 'exit'
+You: bye
+PyBot: Goodbye, Rabel! Have a great day.
