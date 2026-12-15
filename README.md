@@ -58,6 +58,7 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 |---|------|------|-----|
 | 1 | Face Detection & Recognition | `Face Detection & Recognition (week2 task1)/face_app.py` | `python face_app.py` |
 | 2 | Emotion Detection | `Emotion Detection (week2 task2)/emotion_app.py` | `python emotion_app.py` |
+| 3 | Human Pose Estimation | `Human Pose Estimation (week2 task3)/pose_app.py` | `python pose_app.py` |
 
 ### 1. Face Detection & Recognition
 - **Detection**, from images or a live webcam, with two methods chosen by `--detector`:
@@ -80,4 +81,14 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 - **Sensitivity (1-5):** FER+ was trained mostly on strong, posed expressions, so mild real-life expressions tend to read as Neutral. Higher levels reduce the weight of Neutral; change it live with `+` / `-` (default 3). Press `e` to switch the enhancements off and compare.
 - The models (FER+ 35 MB, YuNet 0.2 MB) download automatically on first run. `run_emotion_app.ipynb` runs everything from Jupyter.
 - Tested: on a test photo, the prediction moved about a third less under bad lighting (dark, side-lit, low contrast, noisy) with the enhancements on, and a neutral face stayed Neutral at every sensitivity level. Live webcam test: expressions recognised, with mild expressions picked up more easily after the enhancements.
+- Screenshot: `screenshot_result.jpg`.
+
+### 3. Human Pose Estimation
+- **Input:** live webcam, a photo (`--image`) or a video file (`--video`), using **MediaPipe Pose** (Pose Landmarker, 33 body landmarks per person, `--people N` for several people).
+- **Joint coordinates:** pixel x, y for the shoulders, elbows, wrists, hips and knees, shown live in a side panel. `--csv joints.csv` saves all 33 landmarks (x, y, z, visibility) and the joint angles for every frame. Joints the model can't see are reported as *not visible* instead of being guessed.
+- **Joint angles and tracking:** 8 angles (elbows, shoulders, hips, knees) are calculated every frame, smoothed between frames, drawn beside each joint and plotted on a live 5-second history graph.
+- **Posture:** a rule-based label (Standing, Sitting / squatting, Bending forward, Lying down, Both arms raised, One arm raised, T-pose, Leaning, Upright), taken from the most common reading over the last few frames so it doesn't flicker.
+- **Skeleton:** the connected skeleton is drawn over the video in real time, blue for the person's left side and orange for the right. `--save out.mp4` records the annotated video.
+- The model (`pose_landmarker_full.task`, 9 MB) downloads automatically on first run. `run_pose_app.ipynb` runs it from Jupyter.
+- Tested: joint-angle maths and every posture rule on generated skeletons, a 45-frame video (movement tracked, CSV and annotated video saved), and a 7-minute live webcam session at about 24 FPS in which shoulders were tracked in 99% of frames and all 8 joint angles were measured.
 - Screenshot: `screenshot_result.jpg`.

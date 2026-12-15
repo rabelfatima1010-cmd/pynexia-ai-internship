@@ -1,0 +1,11 @@
+# Downloaded automatically on first run
+models/
+
+# Webcam snapshots, test photos and output files
+snapshot_*.jpg
+sample_photo*
+*.csv
+*.mp4
+
+# Jupyter autosave
+.ipynb_checkpoints/
