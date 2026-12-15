@@ -3,7 +3,7 @@ models/
 
 # Webcam snapshots and test photos
 snapshot_*.jpg
-sample_photo*.jpg
+sample_photo*
 
 # Jupyter autosave
 .ipynb_checkpoints/
