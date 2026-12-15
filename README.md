@@ -57,6 +57,7 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 | # | Task | File | Run |
 |---|------|------|-----|
 | 1 | Face Detection & Recognition | `Face Detection & Recognition (week2 task1)/face_app.py` | `python face_app.py` |
+| 2 | Emotion Detection | `Emotion Detection (week2 task2)/emotion_app.py` | `python emotion_app.py` |
 
 ### 1. Face Detection & Recognition
 - **Detection**, from images or a live webcam, with two methods chosen by `--detector`:
@@ -64,8 +65,19 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
   - `haar`: the classic **Haar Cascade** frontal-face detector.
 - **Recognition with feature embeddings:** each face is aligned using its landmarks, cropped to 112 x 112 and turned into a 128-number embedding by **SFace**. It is then compared by **cosine similarity** with embeddings of stored photos in `known_faces/<Name>/`. A similarity of 0.363 or more (OpenCV's recommended threshold) counts as a match; anything lower is labelled **Unknown**.
 - **Real-time display:** bounding boxes (green = known, red = unknown), identity labels with similarity %, facial landmarks, face count and FPS.
-- **Adding people:** drop photos into `known_faces/<Name>/`, or capture them from the webcam with `python face_app.py --register <Name>`. Press `r` in the live view to reload.
+- **Adding people:** drop photos into `known_faces/<Name>/`, or capture them from the webcam with `python face_app.py --register <Name>`, which takes 5 photos automatically when one face is steady in view. Press `r` in the live view to reload.
+- **Jupyter:** `run_face_app.ipynb` runs every step in a notebook: check OpenCV, test on a sample photo, register, then live recognition with either detector.
 - Other options: `--image photo.jpg` annotates a photo and saves `photo_result.jpg`; in the live view, `s` saves a snapshot.
 - The two ONNX models (YuNet 0.2 MB, SFace 37 MB) download automatically from the OpenCV Model Zoo on first run, so they are not stored in the repository. Personal face photos are not uploaded either.
-- Tested on a public-domain portrait: recognised with **92-97% similarity** by both detectors, including after resizing, darkening and an 8 degree rotation. Labelled **Unknown** when the person was not registered.
+- Tested on a public-domain portrait: recognised with **92-97% similarity** by both detectors, including after resizing, darkening and an 8 degree rotation. Labelled **Unknown** when the person was not registered. Also tested live: registered from the webcam and recognised in real time.
+- Screenshot: `screenshot_result.jpg`.
+
+### 2. Emotion Detection
+- **Capture:** live webcam frames, or a photo with `--image photo.jpg`.
+- **Preprocess:** faces are found with the YuNet DNN detector, cropped to a square, converted to grayscale, resized to **64 x 64** and evened out with **CLAHE** (adaptive histogram equalisation) so dim or side lighting matters less.
+- **Classify:** a **CNN trained on FER+** (Microsoft's relabelled version of the **FER2013** dataset) gives probabilities for 8 emotions: Neutral, Happy, Surprised, Sad, Angry, Disgust, Fear and Contempt. Each face and its mirror image are classified and averaged for a steadier result.
+- **Display:** the predicted emotion with its **confidence %** on each face in the live video, a bar chart of all 8 probabilities, and the 64 x 64 image the model actually sees. Predictions are smoothed over recent frames so labels don't flicker.
+- **Sensitivity (1-5):** FER+ was trained mostly on strong, posed expressions, so mild real-life expressions tend to read as Neutral. Higher levels reduce the weight of Neutral; change it live with `+` / `-` (default 3). Press `e` to switch the enhancements off and compare.
+- The models (FER+ 35 MB, YuNet 0.2 MB) download automatically on first run. `run_emotion_app.ipynb` runs everything from Jupyter.
+- Tested: on a test photo, the prediction moved about a third less under bad lighting (dark, side-lit, low contrast, noisy) with the enhancements on, and a neutral face stayed Neutral at every sensitivity level. Live webcam test: expressions recognised, with mild expressions picked up more easily after the enhancements.
 - Screenshot: `screenshot_result.jpg`.

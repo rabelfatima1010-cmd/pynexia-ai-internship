@@ -6,3 +6,9 @@ known_faces/*/
 
 # Webcam snapshots
 snapshot_*.jpg
+
+# Test photo created by the notebook
+sample_photo*.jpg
+
+# Jupyter autosave
+.ipynb_checkpoints/

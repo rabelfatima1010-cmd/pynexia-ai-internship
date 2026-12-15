@@ -306,8 +306,10 @@ def run_register(name, camera, samples=5):
     cap = open_camera(camera)
     saved = len(list(folder.glob("*.jpg")))
     target = saved + samples
-    print(f"Registering '{name}'. Look at the camera and press SPACE to capture "
-          f"({samples} photos, turn your head slightly between shots). q = stop.")
+    print(f"Registering '{name}'. Look at the camera: {samples} photos are taken "
+          f"automatically (or press SPACE). Turn your head slightly between shots. q = stop.")
+    seen_since = None                            # when one face first became steady
+    last_shot = 0.0
     while saved < target:
         ok, frame = cap.read()
         if not ok:
@@ -319,14 +321,20 @@ def run_register(name, camera, samples=5):
             x, y, w, h = [int(v) for v in f[:4]]
             cv2.rectangle(view, (x, y), (x + w, y + h),
                           GREEN if len(faces) == 1 else RED, 2)
-        msg = ("SPACE to capture" if len(faces) == 1 else
+        now = time.perf_counter()
+        one_face = len(faces) == 1
+        seen_since = (seen_since or now) if one_face else None
+        auto = one_face and now - seen_since > 1.0 and now - last_shot > 1.5
+        msg = ("Hold still - capturing..." if one_face else
                "No face found" if not faces else "Only one person in view, please")
         draw_hud(view, [f"Registering {name}: {saved}/{target}", msg])
         cv2.imshow("Register face", view)
         key = cv2.waitKey(1) & 0xFF
-        if key == ord("q"):
+        if key == ord("q") or cv2.getWindowProperty("Register face",
+                                                    cv2.WND_PROP_VISIBLE) < 1:
             break
-        if key == ord(" ") and len(faces) == 1:
+        if one_face and (auto or key == ord(" ")):
+            last_shot = now
             saved += 1
             cv2.imencode(".jpg", frame)[1].tofile(str(folder / f"{name}_{saved}.jpg"))
             print(f"  captured {saved}/{target}")
