@@ -59,6 +59,7 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 | 1 | Face Detection & Recognition | `Face Detection & Recognition (week2 task1)/face_app.py` | `python face_app.py` |
 | 2 | Emotion Detection | `Emotion Detection (week2 task2)/emotion_app.py` | `python emotion_app.py` |
 | 3 | Human Pose Estimation | `Human Pose Estimation (week2 task3)/pose_app.py` | `python pose_app.py` |
+| 4 | AI Virtual Mouse | `AI Virtual Mouse (week2 task4)/virtual_mouse.py` | `python virtual_mouse.py` |
 
 ### 1. Face Detection & Recognition
 - **Detection**, from images or a live webcam, with two methods chosen by `--detector`:
@@ -92,3 +93,22 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 - The model (`pose_landmarker_full.task`, 9 MB) downloads automatically on first run. `run_pose_app.ipynb` runs it from Jupyter.
 - Tested: joint-angle maths and every posture rule on generated skeletons, a 45-frame video (movement tracked, CSV and annotated video saved), and a 7-minute live webcam session at about 24 FPS in which shoulders were tracked in 99% of frames and all 8 joint angles were measured.
 - Screenshot: `screenshot_result.jpg`.
+
+### 4. AI Virtual Mouse
+- **Hand tracking:** MediaPipe **Hand Landmarker** detects the **21 hand landmarks** in every webcam frame; OpenCV draws them and the hand skeleton live.
+- **Gestures** (finger states and fingertip distances are measured relative to the hand's size, so they work near or far from the camera):
+
+  | Gesture | Action |
+  |---|---|
+  | Index finger up | move the cursor |
+  | Quick pinch, thumb + index tip | left click |
+  | Hold the thumb + index pinch | drag |
+  | Pinch thumb + middle fingertip | right click |
+  | Pinch thumb + ring fingertip | double click |
+  | Index + middle up (V), move hand up/down | scroll |
+  | Fist | pause |
+
+- **Cursor with PyAutoGUI:** the index fingertip is tracked in a "control area" box of the camera view, mapped to the whole screen, smoothed (small shakes are damped, big moves stay fast) and sent to **PyAutoGUI**, which moves, clicks, double-clicks and scrolls the real mouse. The cursor is frozen during a click pinch so clicks land where you pointed, and pinch detection uses on/off thresholds so one pinch gives exactly one click. If the thumb is near two fingertips, the closer one decides.
+- **Safety:** starts paused. **F9** starts or pauses mouse control and **Esc** quits, from any window. PyAutoGUI's fail-safe is on (push the real mouse into a screen corner to stop), while the app's own moves stay 2 px away from the corners. The camera window stays on top, a held button is always released on exit or if the hand disappears, and `--dry-run` shows gestures without touching the real mouse.
+- The model (`hand_landmarker.task`, 8 MB) downloads automatically on first run. `run_virtual_mouse.ipynb` runs it from Jupyter.
+- Tested: automated gesture checks (move, smoothing, click, drag, right click, double click, closer-fingertip rule, scroll up/down, fist, lost hand, near and far hands, screen mapping), a real PyAutoGUI cursor check, and a live test controlling the real mouse by hand.
