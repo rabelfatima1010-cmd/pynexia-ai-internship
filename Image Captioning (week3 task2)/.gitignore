@@ -1,0 +1,18 @@
+# Flickr8k images/captions and extracted features (research-use dataset, not re-shared)
+data/
+
+# Trained model (rebuild with: python captioning.py prepare && python captioning.py train)
+models/
+
+# Captioned copies of your own photos
+*_captioned.jpg
+
+# Jupyter autosave
+.ipynb_checkpoints/
+
+# Gallery of Flickr8k test photos (Flickr users' photos: keep private)
+test_examples.png
+
+# Captions on public-domain samples (kept local; shows dataset limits)
+demo.png
+example_captioned.jpg

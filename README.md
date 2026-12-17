@@ -120,6 +120,7 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 | # | Task | File | Run |
 |---|------|------|-----|
 | 1 | Recommendation System | `Recommendation System (week3 task1)/recommender.py` | `python recommender.py` |
+| 2 | Image Captioning | `Image Captioning (week3 task2)/captioning.py` | `python captioning.py caption photo.jpg` |
 
 ### 1. Recommendation System (movies)
 - **Data:** MovieLens "latest-small" by GroupLens: 100,836 ratings and 3,683 tags from 610 users on 9,724 movies (98.3% of the user x movie matrix is empty). It downloads automatically; its licence doesn't allow re-sharing, so it isn't in this repository.
@@ -138,3 +139,19 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 
   Every personalised method beats the popularity baseline at ranking. Item-based CF gives the best top-10 lists (+31% precision) and matrix factorization predicts ratings most accurately.
 - `recommendation_system.ipynb` walks through everything with outputs saved, so the results can be read on GitHub without running anything.
+
+### 2. Image Captioning (ResNet-50 + LSTM)
+- **Architecture ("Show and Tell" style, PyTorch):** a **ResNet-50** CNN pre-trained on ImageNet extracts a 2,048-number feature vector from each photo. An **LSTM decoder** is initialised from that vector, receives it at every step, and generates the caption **word by word** from `<start>` to `<end>`. Decoding uses **beam search** (k = 3) that blocks repeated words and phrases.
+- **Data:** Flickr8k, 8,091 photos with 5 human captions each (6,000 train / 1,000 validation / 1,000 test). Vocabulary: 2,528 words appearing at least 5 times. The dataset is for research use and isn't included; `prepare` and `train` rebuild everything (about 40 minutes on a laptop CPU).
+- **Training:** ResNet-50 features are computed once, then the decoder (6.7M parameters) is trained with Adam, dropout and gradient clipping, with early stopping on validation BLEU-4 (`training_curve.png`).
+- **Display:** `python captioning.py caption photo.jpg` shows the photo with its generated caption and saves `photo_captioned.jpg`.
+- **Results on the 1,000 unseen test photos** (BLEU, own implementation of corpus BLEU):
+
+  | Decoding | BLEU-1 | BLEU-2 | BLEU-3 | BLEU-4 |
+  |---|---|---|---|---|
+  | Greedy | 0.593 | 0.420 | 0.287 | 0.195 |
+  | **Beam search (k = 3)** | **0.633** | **0.451** | **0.315** | **0.218** |
+
+  Comparable to published "Show and Tell" style results on Flickr8k (BLEU-4 about 0.20-0.24). Example test captions: *"a dog is jumping into a pool"* (human: "a brown and white dog swimming towards some in the pool"), *"a girl in a pink shirt is jumping on a swing"* (human: "a girl in a pink top is swinging with her hair flying everywhere").
+- **Limitation:** Flickr8k mostly shows people and dogs outdoors, so unfamiliar subjects get confused (for example, a cat described as a dog). Larger datasets (MS-COCO) and attention-based decoders would help.
+- `image_captioning.ipynb` shows the model, training curve, BLEU evaluation and a captioned example.
