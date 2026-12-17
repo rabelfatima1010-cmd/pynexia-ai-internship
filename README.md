@@ -112,3 +112,29 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 - **Safety:** starts paused. **F9** starts or pauses mouse control and **Esc** quits, from any window. PyAutoGUI's fail-safe is on (push the real mouse into a screen corner to stop), while the app's own moves stay 2 px away from the corners. The camera window stays on top, a held button is always released on exit or if the hand disappears, and `--dry-run` shows gestures without touching the real mouse.
 - The model (`hand_landmarker.task`, 8 MB) downloads automatically on first run. `run_virtual_mouse.ipynb` runs it from Jupyter.
 - Tested: automated gesture checks (move, smoothing, click, drag, right click, double click, closer-fingertip rule, scroll up/down, fist, lost hand, near and far hands, screen mapping), a real PyAutoGUI cursor check, and a live test controlling the real mouse by hand.
+
+---
+
+## Week 3: Machine Learning, Deep Learning & Predictive Systems
+
+| # | Task | File | Run |
+|---|------|------|-----|
+| 1 | Recommendation System | `Recommendation System (week3 task1)/recommender.py` | `python recommender.py` |
+
+### 1. Recommendation System (movies)
+- **Data:** MovieLens "latest-small" by GroupLens: 100,836 ratings and 3,683 tags from 610 users on 9,724 movies (98.3% of the user x movie matrix is empty). It downloads automatically; its licence doesn't allow re-sharing, so it isn't in this repository.
+- **Analysis of user behaviour** (`python recommender.py analyze`, `analysis.png`): rating distribution, activity per user, most-watched genres, most-rated movies and most-used tags.
+- **Four methods, written from scratch with NumPy:** popularity baseline; **user-based CF** (mean-centred cosine similarity, 30 nearest neighbours); **item-based CF** (adjusted-cosine similarity, with "because you liked..." explanations); **matrix factorization** (biased Funk-SVD trained with mini-batch SGD).
+- **Personalised, ranked top-N lists** for any user (`recommend --user 42`), showing their taste profile, predicted ratings and reasons. Already-rated movies are never recommended, and only movies with 10+ ratings are suggested.
+- **New users:** search movies by title (`search`), rate a few, and get item-based recommendations (`new-user`).
+- **Evaluation** (`evaluate`, `evaluation.png`), with 20% of each user's ratings held out and settings tuned on a separate split:
+
+  | Method | RMSE | Precision@10 | Recall@10 | NDCG@10 |
+  |---|---|---|---|---|
+  | Popularity (baseline) | 0.873 | 0.120 | 0.096 | 0.160 |
+  | User-based CF | 0.904 | 0.140 | 0.125 | 0.192 |
+  | **Item-based CF** | 0.857 | **0.157** | **0.127** | **0.211** |
+  | Matrix factorization | **0.852** | 0.124 | 0.099 | 0.166 |
+
+  Every personalised method beats the popularity baseline at ranking. Item-based CF gives the best top-10 lists (+31% precision) and matrix factorization predicts ratings most accurately.
+- `recommendation_system.ipynb` walks through everything with outputs saved, so the results can be read on GitHub without running anything.

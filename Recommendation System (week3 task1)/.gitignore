@@ -1,0 +1,5 @@
+# MovieLens data: downloaded automatically; its licence doesn't allow re-sharing
+data/
+
+# Jupyter autosave
+.ipynb_checkpoints/
