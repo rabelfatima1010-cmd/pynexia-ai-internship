@@ -1,0 +1,6 @@
+# Dataset (downloaded automatically) and trained model (rebuilt with: python phishing_detector.py train)
+data/
+models/
+
+# Jupyter autosave
+.ipynb_checkpoints/

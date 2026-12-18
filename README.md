@@ -121,6 +121,7 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 |---|------|------|-----|
 | 1 | Recommendation System | `Recommendation System (week3 task1)/recommender.py` | `python recommender.py` |
 | 2 | Image Captioning | `Image Captioning (week3 task2)/captioning.py` | `python captioning.py caption photo.jpg` |
+| 3 | AI-Based Phishing Detection | `Phishing Detection (week3 task3)/phishing_detector.py` | `python phishing_detector.py check <url>` |
 
 ### 1. Recommendation System (movies)
 - **Data:** MovieLens "latest-small" by GroupLens: 100,836 ratings and 3,683 tags from 610 users on 9,724 movies (98.3% of the user x movie matrix is empty). It downloads automatically; its licence doesn't allow re-sharing, so it isn't in this repository.
@@ -155,3 +156,26 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
   Comparable to published "Show and Tell" style results on Flickr8k (BLEU-4 about 0.20-0.24). Example test captions: *"a dog is jumping into a pool"* (human: "a brown and white dog swimming towards some in the pool"), *"a girl in a pink shirt is jumping on a swing"* (human: "a girl in a pink top is swinging with her hair flying everywhere").
 - **Limitation:** Flickr8k mostly shows people and dogs outdoors, so unfamiliar subjects get confused (for example, a cat described as a dog). Larger datasets (MS-COCO) and attention-based decoders would help.
 - `image_captioning.ipynb` shows the model, training curve, BLEU evaluation and a captioned example.
+
+### 3. AI-Based Phishing Detection (URLs)
+- **Data:** [PhiUSIIL Phishing URL Dataset](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset) (UCI, CC BY 4.0): 235,795 URLs, 134,850 legitimate and 100,945 verified phishing. 425 duplicate URLs and ambiguous hostnames were removed, leaving 219,036 unique hostnames. It downloads automatically.
+- **Dataset shortcut, found and avoided:** every legitimate URL in PhiUSIIL is a bare homepage starting with `https://www.` (100% vs 2.4% of phishing) and none has a path (0% vs 60%). The rule "doesn't start with https://www. = phishing" alone is **99.0% accurate**, so a model given whole URLs would learn this and fail on real links such as `https://github.com/user/repo`. The models therefore learn from the **hostname**, and train/test are split **by hostname**, so no website is in both.
+- **Features** (`url_features`):
+  - *Lexical:* length, digits and digit ratio, hyphens, Shannon entropy, vowel ratio, longest consonant run, longest label.
+  - *Structural:* dots, subdomain depth and length, IP-address host, punycode. Also path length and depth, query parameters, `@`, `//` redirect, phishing words in the path, file downloads, HTTPS and port; these are reported as warning signs but not used for training because of the shortcut above.
+  - *Domain:* top-level-domain risk (smoothed phishing rate learned from training data only), free website/app-hosting platforms, link shorteners, brand names outside the real registered domain, phishing words (login, verify, secure, wallet, ...).
+- **Models:** logistic regression, random forest, gradient boosting, a character n-gram (2-5) TF-IDF text model, and an ensemble (boosting + text) with its decision threshold chosen on a validation split.
+- **Results on 43,808 unseen hostnames:**
+
+  | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+  |---|---|---|---|---|---|
+  | Logistic regression | 0.856 | 0.911 | 0.692 | 0.787 | 0.886 |
+  | Random forest | 0.870 | 0.937 | 0.708 | 0.807 | 0.896 |
+  | Gradient boosting | 0.869 | 0.948 | 0.699 | 0.804 | 0.902 |
+  | Char n-gram text model | 0.880 | 0.917 | 0.756 | 0.829 | 0.923 |
+  | **Ensemble, threshold 0.39** | **0.880** | **0.905** | **0.769** | **0.832** | **0.925** |
+
+  Realistic numbers rather than the 99% the shortcut gives. Missed phishing sites mostly have ordinary-looking names (for example `www.gzesa.net`) that no URL-only check can recognise; page content or reputation feeds would be needed.
+- **Reputation layer:** the dataset has no legitimate URLs from big brands (google.com, paypal.com, microsoft.com, ...) but 782 phishing pages hosted on `docs.google.com`, so the model learned "brand name = suspicious". A short list of well-known official domains is trusted, except platforms where anyone can publish pages (Google Docs/Forms/Sites, OneDrive, SharePoint, ...), which the model still judges.
+- **Check any URL:** `python phishing_detector.py check <url>` gives SAFE / PHISHING, a probability and the warning signs. In a sanity check of 18 real-world style URLs (10 safe, including sites not on the reputation list such as dawn.com and nust.edu.pk, and 8 phishing patterns such as `paypal-login-verify.web.app`, an IP-address login page, a fake Google Form and `www.paypal.com.login-secure-update.com`), all 18 were classified correctly.
+- `phishing_detection.ipynb` walks through the data, the shortcut, the features, the evaluation and URL checks, with outputs saved.
