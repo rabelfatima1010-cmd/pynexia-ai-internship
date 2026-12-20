@@ -122,6 +122,7 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 | 1 | Recommendation System | `Recommendation System (week3 task1)/recommender.py` | `python recommender.py` |
 | 2 | Image Captioning | `Image Captioning (week3 task2)/captioning.py` | `python captioning.py caption photo.jpg` |
 | 3 | AI-Based Phishing Detection | `Phishing Detection (week3 task3)/phishing_detector.py` | `python phishing_detector.py check <url>` |
+| 4 | AI PowerPoint Generator | `AI PowerPoint Generator (week3 task4)/ppt_generator.py` | `python ppt_generator.py "Your topic"` |
 
 ### 1. Recommendation System (movies)
 - **Data:** MovieLens "latest-small" by GroupLens: 100,836 ratings and 3,683 tags from 610 users on 9,724 movies (98.3% of the user x movie matrix is empty). It downloads automatically; its licence doesn't allow re-sharing, so it isn't in this repository.
@@ -179,3 +180,21 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 - **Reputation layer:** the dataset has no legitimate URLs from big brands (google.com, paypal.com, microsoft.com, ...) but 782 phishing pages hosted on `docs.google.com`, so the model learned "brand name = suspicious". A short list of well-known official domains is trusted, except platforms where anyone can publish pages (Google Docs/Forms/Sites, OneDrive, SharePoint, ...), which the model still judges.
 - **Check any URL:** `python phishing_detector.py check <url>` gives SAFE / PHISHING, a probability and the warning signs. In a sanity check of 18 real-world style URLs (10 safe, including sites not on the reputation list such as dawn.com and nust.edu.pk, and 8 phishing patterns such as `paypal-login-verify.web.app`, an IP-address login page, a fake Google Form and `www.paypal.com.login-secure-update.com`), all 18 were classified correctly.
 - `phishing_detection.ipynb` walks through the data, the shortcut, the features, the evaluation and URL checks, with outputs saved.
+
+### 4. AI PowerPoint Generator
+- **Input:** any topic prompt, for example `python ppt_generator.py "Renewable energy" --slides 10 --theme forest`. Output: a complete, designed **.pptx** file made with **python-pptx**.
+- **AI / NLP pipeline** (no API key needed):
+  1. *Research:* the topic is matched to a Wikipedia article (search API, skipping disambiguation pages; e.g. "Allama Iqbal" -> *Muhammad Iqbal*, "Python" -> *Python (programming language)*) and downloaded with its section structure.
+  2. *Sentences:* split with abbreviation handling; formulas, markup and fragments filtered out.
+  3. *Ranking:* **TextRank**. Sentences become TF-IDF vectors, a cosine-similarity graph links them, and PageRank scores how central each is. Readability rules down-weight sentences that need context ("These are ...", "It was ...") or are too long.
+  4. *Outline:* the most informative sections are chosen and kept in the article's order for a logical flow. Each slide gets non-repeating top sentences (**maximal marginal relevance**).
+  5. *Bullets:* sentence compression removes asides, citations and filler words, and cuts long sentences at clause boundaries (never inside lists or before a main clause).
+  6. *Key terms:* RAKE-style keyword extraction.
+- **Slide hierarchy:** title (with the article's lead image) -> agenda -> introduction ("What is ...?" / "Who was ...?") -> one slide per section (optional section dividers) -> summary (key takeaways + key terms) -> sources. The full sentences behind each slide are in the **speaker notes**.
+- **Design:** 16:9, four colour themes (ocean, forest, sunset, midnight), automatic font sizing so text always fits, slide numbers and footers.
+- **Robustness:** retries with back-off when Wikipedia rate-limits (HTTP 429), and clear messages for unknown topics or no internet.
+- **Licensing:** Wikipedia text is CC BY-SA 4.0, so the sources slide credits the article (and the lead image when used).
+- **Tested** on renewable energy, artificial intelligence, Taj Mahal, photosynthesis, Muhammad Iqbal, Python and a nonsense topic. Every deck was opened in Microsoft PowerPoint and exported to images to check the layout.
+- **Sample output:** `examples/Artificial_intelligence.pptx` (12 slides) and `examples/preview.png`. `ai_powerpoint_generator.ipynb` generates a deck from a notebook.
+
+![Sample deck](AI%20PowerPoint%20Generator%20(week3%20task4)/examples/preview.png)

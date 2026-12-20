@@ -1,0 +1,5 @@
+# Decks you generate (the repo keeps one sample in examples/)
+presentations/
+
+# Jupyter autosave
+.ipynb_checkpoints/
