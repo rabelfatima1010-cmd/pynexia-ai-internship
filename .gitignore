@@ -4,3 +4,7 @@ __pycache__/
 
 # ZIP made for email submission (the same files are already in the repo)
 *.zip
+
+# Personal files kept next to the project (never upload)
+LinkedIn Pynexia Post/
+Rabel_Fatima_AI-02-12-2026_Week1_Tasks/
