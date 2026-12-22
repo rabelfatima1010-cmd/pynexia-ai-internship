@@ -198,3 +198,13 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 - **Sample output:** `examples/Artificial_intelligence.pptx` (12 slides) and `examples/preview.png`. `ai_powerpoint_generator.ipynb` generates a deck from a notebook.
 
 ![Sample deck](AI%20PowerPoint%20Generator%20(week3%20task4)/examples/preview.png)
+
+## Author
+
+**Rabel Fatima** · AI Engineer (AI Agents, RAG & Automation)
+
+[Portfolio](https://rabel-fatima.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/rabelfatima/) · [GitHub](https://github.com/rabelfatima1010-cmd)
+
+## License
+
+MIT, see [LICENSE](LICENSE).
