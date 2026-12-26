@@ -1,0 +1,7 @@
+SpeechRecognition
+PyAudio
+pyttsx3
+faster-whisper
+numpy
+psutil
+pillow

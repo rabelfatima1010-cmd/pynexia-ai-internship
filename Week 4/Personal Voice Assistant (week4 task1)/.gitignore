@@ -1,0 +1,3 @@
+# Jupyter autosave
+.ipynb_checkpoints/
+__pycache__/

@@ -6,6 +6,8 @@
 
 - [Week 1: Classical AI Foundations, State-Space Search & Problem Solving](#week-1-classical-ai-foundations-state-space-search--problem-solving)
 - [Week 2: Computer Vision, Facial Analysis & Real-Time Gesture AI](#week-2-computer-vision-facial-analysis--real-time-gesture-ai)
+- [Week 3: Machine Learning, Deep Learning & Predictive Systems](#week-3-machine-learning-deep-learning--predictive-systems)
+- [Week 4: Intelligent Agents, Speech AI & Capstone Systems](#week-4-intelligent-agents-speech-ai--capstone-systems)
 
 ---
 
@@ -198,6 +200,31 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 - **Sample output:** `examples/Artificial_intelligence.pptx` (12 slides) and `examples/preview.png`. `ai_powerpoint_generator.ipynb` generates a deck from a notebook.
 
 ![Sample deck](AI%20PowerPoint%20Generator%20(week3%20task4)/examples/preview.png)
+
+---
+
+## Week 4: Intelligent Agents, Speech AI & Capstone Systems
+
+| # | Task | File | Run |
+|---|------|------|-----|
+| 1 | Personal Voice Assistant | `Week 4/Personal Voice Assistant (week4 task1)/voice_assistant.py` | `python voice_assistant.py --engine whisper` |
+
+### 1. Personal Voice Assistant ("Nova")
+- **Listen:** microphone input with **SpeechRecognition** (ambient-noise calibration, automatic end-of-speech detection).
+- **Speech-to-text:** Google's speech API (default, online) or **Whisper** running offline (`--engine whisper`, faster-whisper `base.en`).
+- **NLP:** text normalisation and removal of conversational fillers ("okay", "alright, now", "could you please"); an **intent classifier** using TF-IDF vectors (words, word pairs and character trigrams, which tolerate transcription errors) with cosine similarity against example phrases, plus keyword rules for clear-cut commands; **regex entity extraction** for city, topic, search query, YouTube query and timer duration ("one minute and 30 seconds").
+- **Skills:** weather (Open-Meteo, no API key), Wikipedia summaries, time and date, web search (DuckDuckGo instant answers + browser), YouTube, opening apps from a safe list (Notepad, Calculator, Paint, File Explorer, Office...), opening websites, timers, calculator (+, -, x, /, powers, percentages, square roots), screenshots, battery status, jokes.
+- **Speak:** every reply is spoken with **pyttsx3** (Windows SAPI5 voices).
+- **Safety:** quitting only on an explicit goodbye; shutdown, restart and delete requests are politely refused; apps can only be opened from a fixed list.
+- **Robustness:** recovers when Windows drops the microphone; a fresh pyttsx3 engine per reply (a reused engine on Windows only speaks its first reply); timer alerts are spoken from the main thread; `KMP_DUPLICATE_LIB_OK` avoids the OpenMP clash between Whisper and Anaconda's NumPy.
+- **Tested:**
+  - Intent accuracy 95% on 41 unseen phrasings on the first run (100% after fixing the two misses), plus regression cases from live use.
+  - 11/11 entity extractions, 6/6 calculations, 8/8 filler-word phrasings.
+  - End to end without a microphone (text-to-speech -> WAV -> speech-to-text -> intent): Whisper 8/8, Google 7/8.
+  - Live microphone tests with a real speaker, including weather, time, jokes, help, YouTube and goodbye.
+- **Other modes:** `--text` to type commands, `--once "weather in Karachi"`, `--home-city`, `--voice david`, `--list-mics`. `voice_assistant.ipynb` demonstrates the NLP and skills.
+
+---
 
 ## Author
 
