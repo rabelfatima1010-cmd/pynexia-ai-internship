@@ -1,0 +1,5 @@
+# Local database (recreated with demo data on first run)
+data/
+
+__pycache__/
+.ipynb_checkpoints/

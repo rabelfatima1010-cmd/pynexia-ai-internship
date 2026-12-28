@@ -208,6 +208,7 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 | # | Task | File | Run |
 |---|------|------|-----|
 | 1 | Personal Voice Assistant | `Week 4/Personal Voice Assistant (week4 task1)/voice_assistant.py` | `python voice_assistant.py --engine whisper` |
+| 2 | AI-Powered Applicant Tracking System | `Week 4/AI-Powered Applicant Tracking System (week4 task2)/app.py` | `streamlit run app.py` |
 
 ### 1. Personal Voice Assistant ("Nova")
 - **Listen:** microphone input with **SpeechRecognition** (ambient-noise calibration, automatic end-of-speech detection).
@@ -223,6 +224,17 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
   - End to end without a microphone (text-to-speech -> WAV -> speech-to-text -> intent): Whisper 8/8, Google 7/8.
   - Live microphone tests with a real speaker, including weather, time, jokes, help, YouTube and goodbye.
 - **Other modes:** `--text` to type commands, `--once "weather in Karachi"`, `--home-city`, `--voice david`, `--list-mics`. `voice_assistant.ipynb` demonstrates the NLP and skills.
+
+### 2. AI-Powered Applicant Tracking System
+A recruiting dashboard (**Streamlit** + **SQLite**) to track, manage and filter applicants in one place. The demo data is fictional.
+- **Centralised dashboard:** KPIs, pipeline by job, AI score distribution, deadline alerts and recommended next steps. The Applicants page has filters (job, status, minimum score, search by name, email or skill), a ranked table with CSV export and a full candidate profile; there are also Jobs and Add-applicant pages.
+- **Lifecycle:** Applied -> Interview -> Selected / Rejected. Moves are validated (no jumping from Applied to Selected, interviews need a date, final decisions are locked), and every change is saved in a timestamped history with notes.
+- **Resume parsing:** PDF (pypdf), Word (python-docx) or text. Extracts name, email, phone, skills (a dictionary of about 70 skills with synonyms such as *ML*, *sklearn* and *k8s*, avoiding false hits like "CV" for a resume), years of experience (stated, or summed from date ranges such as "2018 - present") and education.
+- **AI similarity score (0-100)** of each resume against its job description: **50%** required-skill coverage (skills after "Nice to have" count as preferred and weigh 20% of that), **35%** TF-IDF cosine similarity of resume and job text (words and word pairs), **15%** experience fit. Each score shows the matched skills, missing required skills and missing nice-to-haves. Bands: strong >= 70, possible >= 50.
+- **Recommendations:** the best candidates still waiting in Applied are suggested for interview for each job, and applicants who score clearly higher for a different open job are flagged (e.g. an ML researcher who applied as a Data Analyst).
+- **Automated deadline tracking:** application deadlines (past or closing within 3 days), interviews today or within 2 days, decisions overdue more than 3 days after the interview, and applications waiting more than 7 days for review, shown as colour-coded alerts.
+- **Tested:** 33 automated checks (parsing real PDF/Word/text files, phone and degree edge cases, skill synonyms, ranking the right candidate first for each job, lifecycle rules, recommendations, every alert type), Streamlit's AppTest for every page and a pipeline move through the UI, and the running app checked in a browser.
+- `applicant_tracking.ipynb` demonstrates the engine; `screenshot_dashboard.png` shows the dashboard.
 
 ---
 
