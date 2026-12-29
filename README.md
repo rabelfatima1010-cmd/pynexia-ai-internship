@@ -210,6 +210,7 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 | 1 | Personal Voice Assistant | `Week 4/Personal Voice Assistant (week4 task1)/voice_assistant.py` | `python voice_assistant.py --engine whisper` |
 | 2 | AI-Powered Applicant Tracking System | `Week 4/AI-Powered Applicant Tracking System (week4 task2)/app.py` | `streamlit run app.py` |
 | 3 | AI-Based Auto PowerPoint Generator | `Week 4/AI-Based Auto PowerPoint Generator (week4 task3)/auto_ppt_agent.py` | `python auto_ppt_agent.py "Your topic"` |
+| 4 | AI-Driven Resume Personality Analyzer | `Week 4/AI-Driven Resume Personality Analyzer (week4 task4)/app.py` | `streamlit run app.py` |
 
 ### 1. Personal Voice Assistant ("Nova")
 - **Listen:** microphone input with **SpeechRecognition** (ambient-noise calibration, automatic end-of-speech detection).
@@ -267,6 +268,34 @@ An **autonomous agent** that researches a topic and produces a complete, styled 
 - **Samples:** `examples/` holds `Renewable_energy.pptx` and `Marie_Curie.pptx`, their agent logs, and `preview.png`. `ai_auto_powerpoint_agent.ipynb` runs the agent step by step.
 
 ![Auto-generated deck](Week%204/AI-Based%20Auto%20PowerPoint%20Generator%20(week4%20task3)/examples/preview.png)
+
+### 4. AI-Driven Resume Personality Analyzer
+A **machine-learning** model that reads a resume (PDF, Word or text) and predicts the **Big-5 personality traits** (Openness, Conscientiousness, Extraversion, Agreeableness, Emotional Stability), with a **Streamlit** dashboard that turns the scores into hiring insights. The sample candidates are fictional.
+- **Privacy first:** the name, e-mail, phone numbers, links and personal fields (gender, date of birth, religion ...) are removed before analysis. A test confirms that changing the name and e-mail does not change any score.
+- **Linguistic features (31):**
+  - **word-choice frequency** in 11 categories: novelty & learning, planning & detail, social & leadership, independent work, helping & teamwork, competitive, calm, stress, hedging, vague and achievement words
+  - **action verbs:** the share of bullets opening with a strong verb (*led, built, reduced*) versus weak openers (*helped with, worked on*)
+  - **achievements:** bullets with measurable results (%, money, counts)
+  - **work experience:** number of roles, average tenure, short stints, gaps, total years
+  - **style:** *I* vs *we* pronouns, vocabulary variety, bullet length, formatting consistency
+  - **interests:** creative, social, volunteering or solitary
+- **Model:** TF-IDF word and bigram frequencies combined with the scaled features, then **ridge regression** with a separately tuned regularisation strength per trait (scikit-learn `RidgeCV`).
+- **Training data:** no public dataset pairs resumes with Big-5 scores, so `synthetic_resumes.py` writes 4,000 labelled resumes from hidden personality profiles. The traits are correlated as in Big-5 research, and the phrases are chosen with probabilities rather than one-to-one. Career fields are chosen independently of personality, so the model can't learn "engineers are X".
+- **Results** on 1,000 new resumes: mean Pearson **r = 0.82** and **83%** high/low accuracy. That beats text-only (0.77), features-only (0.77) and a no-skill baseline (0.00). On **5 hand-written resumes** in a different style, read from real PDF, DOCX and TXT files, **13/13** expected traits came out on the right side of average (`examples/evaluation.md`).
+- **Explainable:** each score lists what raised or lowered it (e.g. *more planning & detail words*, *fewer bullets with measurable results*) and quotes the resume lines behind it. Only drivers that agree with the input's own correlation with the trait are shown, which hides side effects between overlapping inputs.
+- **Hiring insights for recruiters:**
+  - **role alignment** for 8 roles (Software Engineer, Data Scientist, Sales, Project Manager, Customer Support, UX Designer, HR, Finance/Operations)
+  - **team-culture alignment** for 5 cultures (innovative start-up, structured corporate, collaborative, research/deep-work, client-facing), plus an optional comparison with your current team's profile
+  - strengths, watch-outs and interview questions tailored to each trait
+  - a confidence level based on resume length
+  - a downloadable report
+- **Compare candidates:** an overlaid radar chart, a ranking by fit for the chosen role, and a CSV export.
+- **Robustness:** handles PDFs whose bullet symbols are lost during extraction, bullets wrapped onto two lines, and resumes with no bullet markers. The same resume scores identically as PDF, DOCX or TXT. Extreme predictions are eased towards the ends of the scale instead of claiming 0 or 100.
+- **Tested:** `python test_analyzer.py` runs 9 checks (anonymisation, career parsing, wrapped bullets, feature counts, expected traits, file-format consistency, name independence, insights, fit scoring), all passing. The dashboard was checked in a browser.
+- **Usage:** `streamlit run app.py`, or from the command line `python personality_engine.py resume.pdf --role "Project Manager" --report out/`. `python train_model.py` retrains and re-evaluates the model (about a minute; the app also trains it automatically on first run).
+- **Responsible use:** the scores estimate personality from writing, not from a validated psychometric test. Use them to guide a structured interview, never as the only basis for a hiring decision.
+
+![Personality analyzer dashboard](Week%204/AI-Driven%20Resume%20Personality%20Analyzer%20(week4%20task4)/examples/screenshot_dashboard.png)
 
 ---
 

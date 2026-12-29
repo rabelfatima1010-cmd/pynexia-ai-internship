@@ -1,0 +1,6 @@
+# Trained model (rebuilt automatically on first run)
+models/
+
+# Python
+__pycache__/
+.ipynb_checkpoints/

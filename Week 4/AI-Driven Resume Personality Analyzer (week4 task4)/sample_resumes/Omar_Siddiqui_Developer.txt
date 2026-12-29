@@ -1,0 +1,22 @@
+Omar Siddiqui
+omar.s@example.com
+about me
+junior developer, looking for a new opportunity. i have worked at a few places
+experience
+Web Developer, Indus Solutions, Feb 2025 - Present
+- helped with the website and various other tasks
+- worked on bug fixes when needed etc
+- tried to cope with stressful release deadlines, it was difficult at times
+Frontend Developer, Juniper Tech, Jun 2024 - Dec 2024
+- responsible for some react pages and stuff
+- i was involved in the testing at times
+- struggled with the pressure around the launch but hopefully improved
+Intern, Vertex Logistics, Jan 2024 - Apr 2024
+- assisted with the database on an ad hoc basis
+- did some work on reports among other things
+Freelance, Sep 2023 - Dec 2023
+- worked on small websites as things came up
+skills
+html, css, javascript, react
+education
+BS Computer Science (in progress)
