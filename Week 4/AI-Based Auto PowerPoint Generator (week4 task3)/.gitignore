@@ -1,0 +1,6 @@
+# Decks you generate (the repo keeps samples in examples/)
+presentations/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/

@@ -1,0 +1,21 @@
+# Agent log: Marie Curie
+
+- **PLAN** Topic 'Marie Curie' -> main article 'Marie Curie' (7,152 words).
+- **PLAN** Slide budget 15: up to 5 section slides plus overview, facts, timeline, related topics, takeaways and conclusion.
+- **RESEARCH** Found 12 'See also' links in the main article.
+- **RESEARCH** Added source 'Irène Joliot-Curie' (relevance 0.24, 4,418 words).
+- **RESEARCH** Added source 'Pierre Curie' (relevance 0.24, 1,497 words).
+- **RESEARCH** Rejected 'Curie family': too short.
+- **RESEARCH** Rejected 'Treatise on Radioactivity': too short.
+- **RESEARCH** Added source 'Ève Curie' (relevance 0.15, 2,189 words).
+- **RESEARCH** Rejected as off-topic: Marie Skłodowska-Curie Actions, Marie Curie (charity), Women in chemistry.
+- **RESEARCH** Research set: 4 sources, 15,256 words in total.
+- **ANALYSE** 575 usable sentences ranked with TextRank + relevance to the topic.
+- **ANALYSE** Mined 0 facts & figures and 6 dated events for the timeline.
+- **ORGANISE** Skipped the facts & figures slide: too few reliable numbers.
+- **ORGANISE** Draft deck: 12 slides (bullets_image, statement, two_column, bullets, bullets, timeline, cards, takeaways, conclusion).
+- **REPAIR** Deck under budget: added a slide for sub-section 'New elements'.
+- **REPAIR** Deck under budget: added a slide for sub-section 'Life in Paris'.
+- **REPAIR** Deck under budget: added a slide for sub-section 'Death'.
+- **REVIEW** Self-check complete: 3 issue(s) fixed; 15 slides pass all checks.
+- **BUILD** Exported 15 slides to Marie_Curie.pptx with the 'sunset' theme; agent log saved to Marie_Curie.agent_log.md.

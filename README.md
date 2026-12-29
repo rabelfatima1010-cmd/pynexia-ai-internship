@@ -209,6 +209,7 @@ Week 2 tasks need OpenCV 4.x: `pip install -r requirements.txt` inside each task
 |---|------|------|-----|
 | 1 | Personal Voice Assistant | `Week 4/Personal Voice Assistant (week4 task1)/voice_assistant.py` | `python voice_assistant.py --engine whisper` |
 | 2 | AI-Powered Applicant Tracking System | `Week 4/AI-Powered Applicant Tracking System (week4 task2)/app.py` | `streamlit run app.py` |
+| 3 | AI-Based Auto PowerPoint Generator | `Week 4/AI-Based Auto PowerPoint Generator (week4 task3)/auto_ppt_agent.py` | `python auto_ppt_agent.py "Your topic"` |
 
 ### 1. Personal Voice Assistant ("Nova")
 - **Listen:** microphone input with **SpeechRecognition** (ambient-noise calibration, automatic end-of-speech detection).
@@ -235,6 +236,37 @@ A recruiting dashboard (**Streamlit** + **SQLite**) to track, manage and filter 
 - **Automated deadline tracking:** application deadlines (past or closing within 3 days), interviews today or within 2 days, decisions overdue more than 3 days after the interview, and applications waiting more than 7 days for review, shown as colour-coded alerts.
 - **Tested:** 33 automated checks (parsing real PDF/Word/text files, phone and degree edge cases, skill synonyms, ranking the right candidate first for each job, lifecycle rules, recommendations, every alert type), Streamlit's AppTest for every page and a pipeline move through the UI, and the running app checked in a browser.
 - `applicant_tracking.ipynb` demonstrates the engine; `screenshot_dashboard.png` shows the dashboard.
+
+### 3. AI-Based Auto PowerPoint Generator
+An **autonomous agent** that researches a topic and produces a complete, styled PowerPoint deck. It builds on the Week 3 generator's NLP core, adding multi-source research, content mining, self-review and new slide layouts. No API key is needed.
+- **Agent loop:** each step is logged to a Markdown decision log saved next to the deck.
+  1. **Plan:** match the topic to a Wikipedia article, skipping disambiguation pages, and set a slide budget.
+  2. **Research:** gather related articles from *See also* and search results. Each is scored with TF-IDF cosine similarity; near-duplicates (> 0.75), off-topic pages (< 0.08) and very short pages are rejected.
+  3. **Analyse:** split all sources into sentences. List items, citations and pronunciation brackets are removed first. Sentences are ranked with **TextRank** blended with relevance to the main article.
+  4. **Organise:** build the deck from the most important sections, kept in article order.
+  5. **Review:** self-check the draft and repair what fails.
+  6. **Build:** render and export with **python-pptx**.
+- **Comprehensive research:** for example, *Renewable energy* uses 4 sources (26,000 words) and *Marie Curie* uses 4. The agent rejected *Marie Curie (charity)* and *Women in chemistry* as off-topic.
+- **Content mining:**
+  - **Facts & figures:** percentages, money, quantities and units. A figure is kept only if it is still in the shortened caption. For "from 20% to 28%" the final value is used.
+  - **Timeline:** sentences that open with a date, spread evenly over time.
+- **Self-review and repair:**
+  - Removes near-duplicate points across slides.
+  - Drops fragments, i.e. bullets that end in "of/with/the", open with a dependent clause or rely on missing context ("the country").
+  - Removes thin slides.
+  - Checks the timeline order.
+  - Skips the facts or timeline slide when the data is too thin.
+  - When the deck is under budget, splits rich sections into sub-section slides. For example, *Marie Curie* gained *Life in Paris*, *New elements* and *Death*.
+- **Custom slide layouts:** title with lead image, agenda, overview with image, one-sentence **statement**, **two-column** section (two sub-topics side by side), bullet section, **big-number stats**, **timeline**, **related-topic cards**, **numbered takeaways with key-term pills**, conclusion and multi-source credits.
+- **Speaker notes:** the full source sentences behind each slide.
+- **Styled themes:** ocean, forest, sunset, midnight, or any brand colour with `--accent RRGGBB` (the dark and soft tones are derived automatically). Font sizes adapt so text always fits.
+- **Usage:** `python auto_ppt_agent.py "Taj Mahal" --accent C9A227 --sources 2`, `--slides 12-18`, `--theme`, `--no-images`, `-o file.pptx`.
+- **Tested** on *Renewable energy*, *Marie Curie*, *Taj Mahal* (custom gold accent) and *Artificial intelligence* (17 slides). Every deck was opened in Microsoft PowerPoint and exported to images to check the layouts. Bugs found this way were fixed, including timeline labels running off the slide, captions overlapping in narrow columns, a broken first sentence from a pronunciation bracket, and a figure that didn't match its caption.
+- **Robustness:** retries with back-off when Wikipedia rate-limits, including error responses sent with HTTP 200.
+- **Licensing:** sources are credited under CC BY-SA 4.0.
+- **Samples:** `examples/` holds `Renewable_energy.pptx` and `Marie_Curie.pptx`, their agent logs, and `preview.png`. `ai_auto_powerpoint_agent.ipynb` runs the agent step by step.
+
+![Auto-generated deck](Week%204/AI-Based%20Auto%20PowerPoint%20Generator%20(week4%20task3)/examples/preview.png)
 
 ---
 
